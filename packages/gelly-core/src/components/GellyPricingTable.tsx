@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { GellyButton } from "./GellyButton";
+import { GellyButton } from "./GellyButton.js";
 
 export interface GellyPricingTableProps {
   plans: { name: string; price: string; features: string[]; highlight?: boolean }[];
