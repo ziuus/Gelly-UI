@@ -10,7 +10,8 @@
     }
   },
   "dependencies": {
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "tabbable": "6.5.3"
   },
   "peerDependencies": {
     "react": "19.2.1",

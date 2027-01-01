@@ -71,9 +71,13 @@ export default function Showcase() {
         </GellyCard>
 
         {/* Gelly Modal Example */}
-        <GellyModal open={modalOpen} onClose={() => setModalOpen(false)}>
+        <GellyModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          aria-labelledby="example-modal-title"
+        >
           <div className="p-6">
-            <h2 className="text-xl font-bold text-white mb-4">Example Modal</h2>
+            <h2 id="example-modal-title" className="text-xl font-bold text-white mb-4">Example Modal</h2>
             <p className="text-white/80 mb-6">This is a beautiful glassmorphic modal with backdrop blur.</p>
             <div className="flex gap-3">
               <GellyButton onClick={() => setModalOpen(false)}>Close</GellyButton>
