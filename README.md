@@ -5,7 +5,7 @@ To get started with the project, use the following commands:
 
 ```bash
 
-pnpm install
+pnpm install --frozen-lockfile
 
 # Build the core Gelly UI package
 pnpm --filter @gelly-ui/core run build
@@ -13,6 +13,27 @@ pnpm --filter @gelly-ui/core run build
 # Start the documentation site in development mode
 pnpm --filter gelly-ui-docs dev
 ```
+
+### Using the package in another React app
+
+The core package currently targets React and React DOM 19.2.1 and ESM-capable consumers. No npm publication is implied. From a checkout with dependencies installed, build and create a local archive:
+
+```bash
+cd packages/gelly-core
+npm pack
+```
+
+In a separate React 19.2.1 project, install the resulting `gelly-ui-core-0.1.0.tgz` using its local path. Import components from `@gelly-ui/core`:
+
+```tsx
+import { GellyButton } from '@gelly-ui/core';
+
+export default function Example() {
+  return <GellyButton type="button">Try Gelly</GellyButton>;
+}
+```
+
+Gelly uses Tailwind CSS 3 utilities rather than a bundled stylesheet. Include `./node_modules/@gelly-ui/core/dist/**/*.js` in your Tailwind `content` configuration, alongside your app's paths. Use a client component for interactive usage in Next.js. The package smoke test (`pnpm test:package` from the workspace root) assembles a real local archive and uses a temporary independent npm consumer to check native imports, React server rendering, and TypeScript declarations. It installs the small consumer dependencies from npm if they are not cached; it does not publish the package or deploy the docs.
 
 Explore creative UI components with glassmorphism and smooth animations:
 
