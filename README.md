@@ -1,5 +1,7 @@
 # Animated Gelly UI Kit
 
+See the [component architecture diagram](docs/architecture.md) for package and consumer boundaries, prior verification, and remaining release gates.
+
 ## Getting Started
 To get started with the project, use the following commands:
 

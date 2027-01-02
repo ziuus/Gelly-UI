@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="625" viewBox="0 0 1080 625" role="img" aria-labelledby="title desc">
+  <title id="title">Gelly UI component and package architecture</title>
+  <desc id="desc">Core React components compile to an ESM package and TypeScript declarations. The separate Next documentation app consumes the core in its workspace. Independent React consumers supply React and React DOM peers and Tailwind styles. For controlled components, consumer state flows through props, user events return via callbacks, and the consumer decides state changes. Component presentation state and focus behavior remain local. Current-head build and native browser acceptance are unverified.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4.5 L0 9 z" fill="#627086"/>
+    </marker>
+    <style>
+      text { font-family: sans-serif; fill: #1a293b; }
+      .headline { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #536378; }
+      .section { font-size: 16px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; fill: #44556c; }
+      .small { font-size: 12px; fill: #536378; }
+      .flow { stroke: #627086; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .box { fill: #ffffff; stroke: #b9c5d4; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect width="1080" height="625" fill="#ffffff"/>
+  <text x="38" y="48" class="headline">Gelly UI  /  Component architecture</text>
+  <text x="39" y="72" class="subtitle">Reusable React package • separate example app • caller-owned state</text>
+
+  <rect x="28" y="94" width="1024" height="193" rx="14" fill="#f2f6ff" stroke="#a2b9e1" stroke-width="1.5"/>
+  <text x="48" y="124" class="section">01   CORE PACKAGE + CONSUMERS</text>
+  <rect x="48" y="143" width="223" height="104" rx="9" class="box"/>
+  <text x="62" y="167" class="label">Core TypeScript/React</text>
+  <text x="62" y="189" class="body">Controls, overlays, display</text>
+  <text x="62" y="211" class="body">Client-side entry point</text>
+  <text x="62" y="235" class="small">Component props and markup</text>
+  <path d="M271 195 H288" class="flow"/>
+  <rect x="294" y="143" width="223" height="104" rx="9" class="box"/>
+  <text x="308" y="167" class="label">TypeScript distribution</text>
+  <text x="308" y="189" class="body">ESM and type declarations</text>
+  <text x="308" y="211" class="body">Core package entry point</text>
+  <text x="308" y="235" class="small">React renderer not bundled</text>
+  <path d="M517 195 H534" class="flow"/>
+  <rect x="540" y="143" width="492" height="104" rx="9" class="box"/>
+  <path d="M779 154 V236" stroke="#c5cfdc" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="554" y="167" class="label">Independent React app</text>
+  <text x="554" y="189" class="body">React / React DOM peers</text>
+  <text x="554" y="211" class="body">Host Tailwind CSS scan</text>
+  <text x="554" y="235" class="small">No standalone CSS bundle</text>
+  <text x="800" y="167" class="label">Separate docs application</text>
+  <text x="800" y="189" class="body">Next.js workspace consumer</text>
+  <text x="800" y="211" class="body">Examples and component demos</text>
+  <text x="800" y="235" class="small">Not a package runtime service</text>
+  <text x="48" y="270" class="small">The same exported core is used by the docs consumer and an independent React consumer.</text>
+
+  <rect x="28" y="301" width="1024" height="214" rx="14" fill="#f0faf7" stroke="#8ac4ae" stroke-width="1.5"/>
+  <text x="48" y="331" class="section">02   ORDINARY COMPONENT DATA FLOW</text>
+  <rect x="48" y="350" width="300" height="103" rx="9" class="box"/>
+  <text x="62" y="374" class="label">Consumer owns state</text>
+  <text x="62" y="396" class="body">Selected value, checked, open</text>
+  <text x="62" y="418" class="body">Pass props to component</text>
+  <text x="62" y="441" class="small">App owns persistence and services</text>
+  <path d="M348 400 H373" class="flow"/>
+  <rect x="379" y="350" width="300" height="103" rx="9" class="box"/>
+  <text x="393" y="374" class="label">Render component UI</text>
+  <text x="393" y="396" class="body">Props and local presentation state</text>
+  <text x="393" y="418" class="body">Markup, classes and interaction</text>
+  <text x="393" y="441" class="small">Modal has local focus handling</text>
+  <path d="M679 400 H704" class="flow"/>
+  <rect x="710" y="350" width="322" height="103" rx="9" class="box"/>
+  <text x="724" y="374" class="label">User event callback</text>
+  <text x="724" y="396" class="body">Change or close event to owner</text>
+  <text x="724" y="418" class="body">Consumer decides next state</text>
+  <text x="724" y="441" class="small">Not an automatic data-service action</text>
+  <path d="M870 453 V478 H187 V459" class="flow"/>
+  <text x="398" y="499" class="small">Consumer state update → re-render with new props</text>
+
+  <rect x="28" y="529" width="1024" height="66" rx="11" fill="#fff8ef" stroke="#dcb98b" stroke-dasharray="5 4"/>
+  <text x="48" y="555" class="section">03   ACCEPTANCE BOUNDARY</text>
+  <text x="48" y="581" class="body">Earlier package and isolated component fixtures passed. Exact-head build/install, native browser/visual acceptance and release remain held.</text>
+  <text x="38" y="613" class="small">Reviewed source: 77ca354  •  Documentation only; no current-head runtime or deployment claim</text>
+</svg>
